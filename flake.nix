@@ -9,9 +9,11 @@
 
     nixgl.url = "github:nix-community/nixGL";
     nixgl.inputs.nixpkgs.follows = "nixpkgs";
+
+    nur.url = "github:nix-community/NUR";
   };
 
-  outputs = { self, nixpkgs, home-manager, nixgl, ... }: {
+  outputs = { self, nixpkgs, home-manager, nixgl, nur, ... }: {
     nixosConfigurations = {
       nas = nixpkgs.lib.nixosSystem {
         modules = [
@@ -32,7 +34,10 @@
     homeConfigurations."deck" = home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {
         system = "x86_64-linux";
-        overlays = [ nixgl.overlay ];
+        overlays = [
+          nixgl.overlay
+          nur.overlays.default
+        ];
         config.allowUnfree = true;
       };
 
@@ -44,6 +49,7 @@
         ./pkgs/zsh
         ./pkgs/ghostty
         ./pkgs/element-desktop
+        ./pkgs/librewolf
       ];
     };
 
