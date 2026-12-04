@@ -14,6 +14,7 @@
     };
     syntaxHighlighting.enable = true;
     autosuggestion.enable = true;
+    setOptions = [ "COMPLETE_ALIASES" ]; # tab complete before alias subsitution
     initContent = ''
       # cd & ls at the same time
       cdl() { builtin cd "$@" && ls -lAhNv --color=auto --group-directories-first }

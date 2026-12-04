@@ -32,5 +32,6 @@
     "grep" = "grep --color=auto";
     "diff" = "diff --color=auto";
     "nd" = ''nix develop -c "$SHELL"'';
+    "ssh" = ''ghostty +ssh --'';
   };
 }
