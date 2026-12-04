@@ -19,6 +19,7 @@
       age
       fd
       ripgrep
+      viu
     ];
 
     sessionVariables = {
